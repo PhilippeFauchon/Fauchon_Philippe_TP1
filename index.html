@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bobato</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Données des jeux chargées avant le script principal -->
+    <script src="data/jeux.js"></script>
+    <script src="js/main.js" defer></script>
+
+    <!--Police d'écriture du jeu-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+</head>
+
+<!--Classe pour identifier la page d'accueil-->
+
+<body class="page-accueil">
+
+    <!--Écran de chargement-->
+    <div class="chargement"></div>
+
+    <!--En-tête de la page-->
+    <header>
+
+        <!--Logo en haut à gauche-->
+        <div class="logo">
+            Phil's games
+            <img class="logo-img" src="images/favicon.png" alt="Logo Phil's games">
+        </div>
+
+        <!--Bouton burger-->
+        <input type="checkbox" id="menu" hidden>
+        <label for="menu" class="burger">
+
+            <!--Images qui alternent selon si le menu burger est ouvert ou non-->
+            <img class="ouvrir-menu" src="https://s2.svgbox.net/hero-outline.svg?ic=menu&color=white" width="32"
+                height="32" alt="Ouvrir le menu">
+            <img class="fermer-menu" src="https://s2.svgbox.net/materialui.svg?ic=close&color=white" width="32"
+                height="32" alt="Fermer le menu">
+        </label>
+
+        <!--Navigation dans la page-->
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#description">Description</a>
+            <a href="#mecaniques">Mécaniques</a>
+            <a href="#createur">Créateur</a>
+            <a href="#arcade">Jeux vedettes</a>
+            <a href="#perso">Statistiques</a>
+            <a href="arcade.html" class="lien-arcade">Arcade</a>
+        </nav>
+    </header>
+
+    <main>
+        <!--Section hero/accueil-->
+        <section class="hero" id="accueil">
+            <h1 class="lecteur-ecran">Bobato — jeu éducatif</h1>
+            <img src="images/vignette.png" class="hero-img" alt="Aperçu du jeu Bobato">
+
+            <a class="telecharger"
+                href="https://h26-2j2.github.io/Fauchon_Philippe_TP1_V2/?classId=6a032628-eccf-4887-8bd4-5f1e3256161f&assignmentId=dff571c6-ab92-4880-9204-a90ef89447a6&submissionId=191ca9a9-975e-2414-2484-d6691866ae48"
+                target="_blank">Jouez maintenant!</a>
+        </section>
+
+        <!--Description du jeu-->
+        <section class="description" id="description">
+            <h2>Description du jeu</h2>
+
+            <p>
+                Bobato est une expérience numérique immersive conçue comme un atelier imaginaire où les enfants de 2 à 5
+                ans deviennent les architectes de leurs propres rêves maritimes.
+            </p>
+
+            <p>
+                Dans un univers visuel aux teintes douces et apaisantes, le jeu invite les plus jeunes à manipuler des
+                formes géométriques simples et une palette de couleurs vibrantes pour assembler, pièce par pièce, un
+                bateau absolument unique.
+            </p>
+
+            <p>
+                Cette phase de construction ludique n'est pas seulement un divertissement : elle permet d'initier
+                l'enfant aux bases du design, de la géométrie et de la motricité fine, tout en stimulant sa capacité de
+                décision artistique.
+            </p>
+
+            <p>
+                Une fois le chantier naval terminé, l'émotion prend le relais lorsque l'enfant voit sa création quitter
+                l'atelier pour entamer une navigation paisible vers l'horizon.
+            </p>
+
+            <p>
+                Ce voyage contemplatif sur un océan infini offre une récompense visuelle gratifiante qui renforce la
+                confiance en soi et le sentiment de fierté.
+            </p>
+
+            <p>
+                Pensé comme un espace de liberté totale, sans chronomètre ni publicité, Bobato propose un environnement
+                sécurisant et relaxant où l'expérimentation prime sur le résultat, offrant ainsi aux parents l'assurance
+                d'un temps d'écran de qualité dédié à l'épanouissement créatif.
+            </p>
+
+            <!--Image décorative du titre-->
+            <div class="img-description"></div>
+        </section>
+
+        <!--Mécaniques du jeu-->
+        <section class="mecaniques" id="mecaniques">
+            <h2>Mécaniques principales</h2>
+
+            <!--Grille des mécaniques-->
+            <div class="mecaniques-grille">
+
+                <!--Bloc des mécaniques-->
+                <div class="mecaniques-bloc">
+                    <div class="img-mecaniques"></div>
+                    <h3>Choisir une forme de bateau</h3>
+                    <p>L'enfant choisi la forme de bateau de son choix.</p>
+                </div>
+
+                <!--Bloc des mécaniques-->
+                <div class="mecaniques-bloc">
+                    <div class="img-mecaniques"></div>
+                    <h3>Choisir des couleurs</h3>
+                    <p>Le jeune être humain peut peindre son bateau avec les couleurs de son choix.</p>
+                </div>
+
+                <!--Bloc des mécaniques-->
+                <div class="mecaniques-bloc">
+                    <div class="img-mecaniques"></div>
+                    <h3>Lancer la création sur l'océan</h3>
+                    <p>Une fois la réalisation terminée, le bateau est mis à l'eau et navigue sur l'horizon.</p>
+                </div>
+            </div>
+        </section>
+
+        <!--Présentation du créateur-->
+        <section class="createur" id="createur">
+            <h2>Créateur</h2>
+
+            <!--Grille du créateur-->
+            <div class="createur-grille">
+
+                <!--Bloc photo et nom-->
+                <div class="createur-bloc">
+                    <div class="img-createur"></div>
+                    <h2>Philippe Fauchon</h2>
+                    <h3>Étudiant en Multimédias et programmeur</h3>
+                </div>
+
+                <!--Mot du créateur-->
+                <div class="createur-bloc">
+                    <p>Depuis mon plus jeune âge, je nourris une véritable fascination pour l'univers des jeux vidéo et
+                        les infinies possibilités de la création numérique.
+                    </p>
+                    
+                    <p>Ce qui n'était au départ qu'une simple curiosité de joueur s'est transformé, au fil du temps, en
+                        une réelle volonté de comprendre l'envers du décor.
+                    </p>
+                    
+                    <p>Aujourd'hui, le développement de Bobato marque une étape charnière dans mon parcours : il s'agit
+                        de ma toute première expérience concrète dans la conception et l'architecture d'un jeu
+                        interactif.
+                    </p>
+                    
+                    <p>À travers ce projet, mon ambition était de concevoir une expérience à la fois intuitive et
+                        accessible, spécifiquement pensée pour stimuler l'éveil et la créativité des enfants.
+                    </p>
+                    
+                    <p>Plutôt que de miser sur des mécaniques de compétition classiques, j'ai choisi de m'écarter des
+                        notions de victoire ou d'échec.
+                    </p>
+                    
+                    <p>L'objectif de Bobato est ailleurs : il réside dans l'exploration libre, permettant à chaque jeune
+                        utilisateur de laisser libre cours à son imagination et de ressentir la satisfaction de donner
+                        vie à quelque chose d'unique.
+                    </p>
+                    
+                    <p>Ce travail a été réalisé dans le cadre d'un projet d'envergure destiné à Télé-Québec. Cette
+                        collaboration m'a offert un terrain d'apprentissage exceptionnel pour explorer les multiples
+                        facettes du métier : de la rigueur de la programmation à l'esthétique du design, en passant par
+                        l'ergonomie de la conception d'expériences interactives.
+                    </p>
+                    
+                    <p>Ce projet n'est pas seulement un jeu, c'est l'aboutissement d'une réflexion sur la manière dont
+                        la technologie peut devenir un outil d'expression ludique et pédagogique.</p>
+                </div>
+            </div>
+        </section>
+
+        <!--Présentation des jeux vedettes-->
+        <section class="arcade" id="arcade">
+            <h2>Jeux vedettes</h2>
+
+            <!--Grille des jeux — remplie par le JS-->
+            <div class="arcade-grille"></div>
+
+            <!--Bouton vers la page arcade, affiché en dessous des jeux-->
+            <div class="conteneur-bouton-arcade">
+                <a href="arcade.html" class="bouton-arcade">Voir tous les jeux</a>
+            </div>
+        </section>
+
+        <!--Statistiques du jeu-->
+        <section class="ajout-perso" id="perso">
+            <h2>Statistiques de jeu</h2>
+
+            <!--Grille des statistiques-->
+            <div class="statistiques">
+
+                <!--Bloc des statistiques-->
+                <div class="stat">
+                    <h2>5+</h2>
+                    <p>Formes de bateaux</p>
+                </div>
+
+                <!--Bloc des statistiques-->
+                <div class="stat">
+                    <h2>500+</h2>
+                    <p>Combinaisons possibles</p>
+                </div>
+
+                <!--Bloc des statistiques-->
+                <div class="stat">
+                    <h2>∞</h2>
+                    <p>Créations uniques</p>
+                </div>
+
+                <!--Bloc des statistiques-->
+                <div class="stat">
+                    <h2>☆☆☆☆☆</h2>
+                    <p>Évalué</p>
+                </div>
+
+                <!--Bloc des statistiques-->
+                <div class="stat">
+                    <h2>Plaisir</h2>
+                    <p>Garanti</p>
+                </div>
+
+                <!--Bloc des statistiques-->
+                <div class="stat">
+                    <h2>Addictif?</h2>
+                    <p>Pas du tout</p>
+                </div>
+
+                <!--Bloc des statistiques-->
+                <div class="stat">
+                    <h2>Foire aux questions</h2>
+                </div>
+
+                <!--Bloc des statistiques-->
+                <div class="stat">
+                    <h2>Commentaires</h2>
+                </div>
+
+                <!--Bloc des statistiques-->
+                <div class="stat">
+                    <h2>Juridique</h2>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--Pied de page-->
+    <footer>
+        <p>© 2026 Phil's games</p>
+        <p>Projet étudiant - Jeu éducatif Bobato</p>
+    </footer>
+
+    <!--Template pour les cartes de jeux-->
+    <template id="gabarit-jeu">
+        <article class="arcade-bloc">
+            <img src="images/jeux/VIGNETTE" class="img-arcade" alt="ALT">
+            <h2>TITRE</h2>
+            <h3>AUTEUR</h3>
+            <p class="etiquettes">ETIQUETTES</p>
+            <p class="description">DESCRIPTION</p>
+            <a href="LIEN" target="_blank">Jouer</a>
+        </article>
+    </template>
+</body>
+
+</html>

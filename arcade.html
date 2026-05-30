@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bobato/Arcade</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Données des jeux chargées avant le script principal -->
+    <script src="data/jeux.js"></script>
+    <script src="js/main.js" defer></script>
+
+    <!--Police d'écriture du jeu-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+</head>
+
+<!--Classe pour identifier la page arcade-->
+
+<body class="page-arcade">
+
+    <!--Écran de chargement-->
+    <div class="chargement"></div>
+
+    <!--En-tête de la page-->
+    <header>
+
+        <!--Logo en haut à gauche-->
+        <div class="logo">
+            Phil's games
+            <img class="logo-img" src="images/favicon.png" alt="Logo Phil's games">
+        </div>
+
+        <!--Bouton burger-->
+        <input type="checkbox" id="menu" hidden>
+        <label for="menu" class="burger">
+            <img class="ouvrir-menu" src="https://s2.svgbox.net/hero-outline.svg?ic=menu&color=white" width="32"
+                height="32" alt="Ouvrir le menu">
+            <img class="fermer-menu" src="https://s2.svgbox.net/materialui.svg?ic=close&color=white" width="32"
+                height="32" alt="Fermer le menu">
+        </label>
+
+        <!--Navigation — lien vers l'accueil et lien arcade mis en évidence-->
+        <nav>
+            <a href="index.html">Page-principale</a>
+            <a href="arcade.html" aria-current="page">Arcade</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!--Présentation des jeux des autres élèves-->
+        <section class="arcade" id="arcade">
+            <h1>Arcade</h1>
+
+            <!--Barre de recherche-->
+            <div class="recherche-jeux">
+                <input type="text" name="mot-cle" placeholder="Recherchez par titre, auteur, description ou étiquettes">
+            </div>
+
+            <!--Grille des jeux — remplie par le JS-->
+            <div class="arcade-grille"></div>
+        </section>
+    </main>
+
+    <!--Pied de page-->
+    <footer>
+        <p>© 2026 Phil's games</p>
+        <p>Projet étudiant - Jeu éducatif Bobato</p>
+    </footer>
+
+    <!--Template pour les cartes de jeux-->
+    <template id="gabarit-jeu">
+        <article class="arcade-bloc">
+            <img src="images/jeux/VIGNETTE" class="img-arcade" alt="ALT">
+            <h2>TITRE</h2>
+            <h3>AUTEUR</h3>
+            <p class="etiquettes">ETIQUETTES</p>
+            <p class="description">DESCRIPTION</p>
+            <a href="LIEN" target="_blank">Jouer</a>
+        </article>
+    </template>
+
+</body>
+
+</html>

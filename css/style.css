@@ -1,0 +1,683 @@
+/*Variables personnalisées*/
+:root {
+    --couleur-principale: dodgerblue;
+    --couleur-secondaire: white;
+    --couleur-arriere-page: rgba(0, 52, 142, 0.4);
+    --couleur-hover-nav: rgba(0, 0, 0, 0.3);
+    --couleur-arriere-bloc: rgba(0, 0, 0, 0.5);
+    --couleur-hover-bloc: rgba(0, 128, 255, 0.7);
+}
+
+/*Affecter tout les éléments*/
+* {
+    box-sizing: border-box;
+}
+
+/*Affecter la page HTML*/
+html {
+
+    /*L'écriture s'adapte à la grandeur de l'écran*/
+    font-size: clamp(0.875rem, 0.4rem + 0.6vw, 1rem);
+
+    /*Défilement automatique et doux lors d'une navigation*/
+    scroll-behavior: smooth;
+}
+
+/*Affecter tout les éléments du body*/
+body {
+    margin: 0;
+    line-height: 1.5;
+    font-family: DynaPuff;
+    color: var(--couleur-secondaire);
+
+    /*Image de vague pour le fond du site*/
+    background-image: url("../images/fond-vagues.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/*Faire en sorte que on puisse voir les h1 de toutes les sections du main*/
+main {
+    margin-top: 4rem;
+}
+
+/*Affecter les titres de page et de section*/
+h1,
+main section>h2 {
+    font-size: clamp(1.5rem, 1.5vw, 2rem);
+    margin-top: 0;
+}
+
+/*Titre accessible mais invisible (lecteurs d'écran)*/
+.lecteur-ecran {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/********************HEADER*******************/
+
+/*Écran de chargement qui glisse vers le haut*/
+.chargement {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    background-image: url("../images/fond-vagues.png");
+    background-size: cover;
+    background-position: center;
+
+    animation: glisser-haut 1s ease-in-out 1s forwards;
+}
+
+/*Bloquer les clics pendant l'animation*/
+.chargement.actif {
+    pointer-events: all;
+}
+
+/*Header de la page*/
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    background-color: var(--couleur-principale);
+    color: var(--couleur-secondaire);
+    padding: 1rem 1.5rem;
+
+    /*Le header est toujours présent lors de la navigation*/
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4rem;
+    z-index: 10;
+}
+
+/*Logo Phil's games*/
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/*Image du logo*/
+.logo-img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: cover;
+}
+
+/********************MENU-BURGER*******************/
+
+/*Bouton burger - icône pour ouvrir*/
+.ouvrir-menu {
+    display: block;
+}
+
+/*Bouton burger - icône pour fermer*/
+.fermer-menu {
+    display: none;
+}
+
+/*Changer l'icône selon si le menu est ouvert ou non*/
+#menu:checked~.burger .ouvrir-menu {
+    display: none;
+}
+
+#menu:checked~.burger .fermer-menu {
+    display: block;
+}
+
+/*Ajouter un pointer quand le menu est survolé*/
+.burger {
+    cursor: pointer;
+}
+
+/********************NAVIGATION*******************/
+
+/*Navigation - version mobile (cachée par défaut)*/
+nav {
+    position: fixed;
+    top: 4rem;
+    right: 0;
+    height: auto;
+    width: 250px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    background-color: var(--couleur-principale);
+    padding: 1rem 1.5rem;
+
+    /*Animation d'ouverture*/
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 300ms, opacity 300ms ease;
+    border-radius: 0 0 0 15px;
+}
+
+/*Liens de navigation*/
+nav a {
+    color: var(--couleur-secondaire);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    transition: background-color 500ms;
+
+    /*Changer l'arrière-plan au survol*/
+    &:hover {
+        background-color: var(--couleur-hover-nav);
+    }
+}
+
+/*Lien actif dans la navigation — page arcade mise en évidence*/
+nav a[aria-current="page"] {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-principale);
+}
+
+/*Lien vers la page Arcade mis en évidence dans la navigation de l'accueil*/
+nav a.lien-arcade {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-principale);
+
+    &:hover {
+        background-color: var(--couleur-hover-nav);
+        color: var(--couleur-secondaire);
+    }
+}
+
+/*Afficher le menu quand la case est cochée*/
+#menu:checked~nav {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/********************SECTIONS*******************/
+
+/*Toutes les sections de la page*/
+section {
+    padding: 2rem 1.5rem;
+    min-height: 100vh;
+
+    /*Permettre aux titres d'être visibles lors du scroll*/
+    scroll-margin-top: 4rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    /*Fond semi-transparent pour améliorer la lisibilité*/
+    background-color: var(--couleur-arriere-page);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+}
+
+/********************HERO*******************/
+
+/*Section hero*/
+.hero {
+    height: clamp(350px, 70svh, 800px);
+    position: relative;
+    margin-top: 4rem;
+}
+
+/*Image hero - version mobile par défaut*/
+.hero-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    content: url("../images/vignette-petite.png");
+}
+
+/*Bouton jouer (lien stylé comme un bouton)*/
+.telecharger {
+    position: absolute;
+    right: clamp(1rem, 5vw, 6rem);
+    bottom: clamp(7rem, 8vw, 6rem);
+    padding: clamp(0.75rem, 3vw, 2rem) clamp(0.75rem, 3vw, 1.75rem);
+    font-family: DynaPuff;
+    font-size: clamp(1rem, 4vw, 2rem);
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-principale);
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 300ms;
+    animation: pulser 1.5s ease-in-out infinite;
+    z-index: 2;
+
+    &:hover {
+        background-color: rgb(0, 255, 0);
+    }
+}
+
+/********************DESCRIPTION*******************/
+
+/*Couleur d'arrière plan de la description*/
+.description {
+    background-color: var(--couleur-arriere-bloc);
+}
+
+/*Image décorative du titre Bobato*/
+.img-description {
+    margin-top: 50px;
+    width: 100%;
+    height: clamp(100px, 15vw, 250px);
+    background-image: url("../images/titre-description.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    transition: transform 300ms;
+
+    &:hover {
+        cursor: pointer;
+        transform: translate(0, -10px);
+    }
+}
+
+/********************MÉCANIQUES*******************/
+
+/*Grille des mécaniques*/
+.mecaniques-grille {
+    display: grid;
+    gap: 1.5rem;
+}
+
+/*Blocs des mécaniques*/
+.mecaniques-bloc {
+    padding: 10px;
+    border-radius: 10px;
+    transition: transform 300ms, background-color 300ms;
+    background-color: var(--couleur-arriere-bloc);
+
+    &:hover {
+        cursor: pointer;
+        transform: translate(0, -10px);
+        background-color: var(--couleur-hover-bloc);
+    }
+
+    /*Image propre à chaque bloc*/
+    &:nth-child(1) .img-mecaniques {
+        background-image: url("../images/formes.png");
+    }
+
+    &:nth-child(2) .img-mecaniques {
+        background-image: url("../images/couleurs.png");
+    }
+
+    &:nth-child(3) .img-mecaniques {
+        background-image: url("../images/navigation.png");
+        background-size: cover;
+    }
+}
+
+/*Images des mécaniques*/
+.img-mecaniques {
+    width: 100%;
+    height: clamp(250px, 55vw, 600px);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    background-color: #686868;
+}
+
+/********************ARCADE/GALERIE*******************/
+
+/*Conteneur du bouton arcade*/
+.conteneur-bouton-arcade {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+/*Bouton pour accéder à la page arcade complète*/
+.bouton-arcade {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-principale);
+    text-decoration: none;
+    border: 5px solid var(--couleur-principale);
+    border-radius: 10rem;
+    font-family: DynaPuff;
+    transition: background-color 300ms;
+
+    &:hover {
+        background-color: var(--couleur-principale);
+        color: var(--couleur-secondaire);
+    }
+}
+
+/*Barre de recherche*/
+.recherche-jeux {
+    width: 100%;
+    margin: 1rem auto;
+
+    input[name="mot-cle"] {
+        display: block;
+        max-width: 625px;
+        width: 100%;
+        margin: 1rem auto;
+        border: 5px solid var(--couleur-principale);
+        border-radius: 10rem;
+        padding: 1rem;
+        font-size: clamp(0.7rem, 2vw, 1.3rem);
+        background-color: white;
+        color: var(--couleur-principale);
+        font-family: DynaPuff;
+
+        &::placeholder {
+            color: var(--couleur-principale);
+        }
+    }
+}
+
+.aucun-resultat {
+    font-size: 2rem;
+    text-align: center;
+    width: 100%;
+    margin-top: 3rem;
+}
+
+/*Grille des jeux en 2 colonnes sur mobile par défaut*/
+.arcade-grille {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+    padding-top: 10px;
+}
+
+/*Grille centrée sur la page d'accueil pour les 3 jeux vedettes*/
+.page-accueil .arcade-grille {
+    grid-template-columns: repeat(3, minmax(200px, 350px));
+    justify-content: center;
+}
+
+/*Blocs des jeux*/
+.arcade-bloc {
+    min-width: unset;
+    max-width: unset;
+    width: 100%;
+    overflow-y: unset;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 1rem;
+    border-radius: 10px;
+    transition: transform 300ms, background-color 300ms;
+    background-color: var(--couleur-arriere-bloc);
+
+    & .description {
+        background-color: transparent;
+    }
+
+    &:hover {
+        cursor: pointer;
+        transform: translate(0, -10px);
+        background-color: var(--couleur-hover-bloc);
+    }
+}
+
+/*Images des jeux*/
+.img-arcade {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/*Bouton jouer de chaque jeu*/
+.arcade-bloc a {
+    margin-top: auto;
+    margin-left: 10px;
+    width: fit-content;
+    text-decoration: none;
+    color: dodgerblue;
+    padding: 0.4rem 1rem;
+    background-color: white;
+    border-radius: 5px;
+    transition: background-color 300ms;
+    animation: pulser 1.5s ease-in-out infinite;
+
+    &:hover {
+        background-color: rgb(0, 255, 0);
+    }
+}
+
+/********************CRÉATEUR*******************/
+
+/*Grille du créateur*/
+.createur-grille {
+    display: grid;
+    gap: 2rem;
+}
+
+/*Blocs du créateur*/
+.createur-bloc {
+    padding: 1rem;
+    border-radius: 10px;
+    transition: transform 300ms, background-color 300ms;
+    background-color: var(--couleur-arriere-bloc);
+
+    &:hover {
+        cursor: pointer;
+        transform: translate(0, -10px);
+        background-color: var(--couleur-hover-bloc);
+    }
+}
+
+/*Image du créateur*/
+.img-createur {
+    width: 100%;
+    height: clamp(250px, 50vw, 600px);
+    background-image: url("../images/photo-profil.JPG");
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+}
+
+/********************STATISTIQUES*******************/
+
+/*Faire que le footer soit directement en dessous des statistiques*/
+.ajout-perso {
+    min-height: unset;
+}
+
+/*Grille des statistiques*/
+.statistiques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    text-align: center;
+    gap: 1rem;
+}
+
+/*Blocs des statistiques*/
+.stat {
+    background-color: var(--couleur-arriere-bloc);
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: 10px;
+    transition: transform 300ms, background-color 300ms;
+
+    &:hover {
+        cursor: pointer;
+        transform: translate(0, -10px);
+        background-color: var(--couleur-hover-bloc);
+    }
+}
+
+/********************FOOTER*******************/
+footer {
+    background: var(--couleur-principale);
+    color: var(--couleur-secondaire);
+    text-align: center;
+    padding: 2rem;
+}
+
+/********************REQUÊTES-MÉDIAS*******************/
+
+@media (min-width: 768px) {
+
+    /*Cacher le bouton burger*/
+    .burger {
+        display: none;
+    }
+
+    /*Navigation en ligne sur grand écran*/
+    nav {
+        position: static;
+        flex-direction: row;
+        justify-content: flex-end;
+        transform: translateX(0);
+        opacity: 1;
+        height: auto;
+        width: auto;
+        padding: 0;
+        font-size: clamp(0.6rem, 1vw, 1rem);
+    }
+
+    /*Empêcher le header de se replier*/
+    header {
+        flex-wrap: nowrap;
+    }
+
+    /*Image hero - version desktop*/
+    .hero-img {
+        content: url("../images/vignette.png");
+    }
+
+    /*Mécaniques en 3 colonnes*/
+    .mecaniques-grille {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /*Créateur en 2 colonnes*/
+    .createur-grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /*Statistiques en 3 colonnes*/
+    .statistiques {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /*Jeux de l'arcade en 4 colonnes sur la page arcade*/
+    .page-arcade .arcade-grille {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /*Jeux d'aracde en 3 colonnes sur la page accueil*/
+    .page-accueil .arcade-grille {
+        grid-template-columns: repeat(3, minmax(200px, 350px));
+    }
+}
+
+/*Vignette pour les mini-écrans*/
+@media (max-width: 420px) {
+    .hero-img {
+        content: url("../images/vignette-mini.png");
+    }
+
+    /*Jeux de l'arcade en 1 colonne sur très petit écran*/
+    .arcade-grille {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    /*Jeux vedettes en 1 colonne sur très petit écran*/
+    .page-accueil .arcade-grille {
+        grid-template-columns: repeat(1, minmax(200px, 350px));
+    }
+}
+
+/********************ANIMATIONS*******************/
+
+/*Écran de chargement*/
+@keyframes glisser-haut {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
+/*Animation des boutons jouer*/
+@keyframes pulser {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/********************VIEW TRANSITIONS*******************/
+
+/*Le fond (entête, recherche, footer) ne bouge pas pendant le filtrage*/
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+}
+
+/*Seules les cartes de jeux s'animent*/
+::view-transition-old(*) {
+    animation: vt-carte-sortie 200ms ease-in forwards;
+}
+
+::view-transition-new(*) {
+    animation: vt-carte-entree 350ms ease-out forwards;
+}
+
+/*Sortie rapide des cartes individuelles*/
+@keyframes vt-carte-sortie {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+/*Entrée des cartes individuelles : légère montée*/
+@keyframes vt-carte-entree {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
